@@ -371,6 +371,11 @@ static int smem_dram_infer_struct_version(size_t size)
 
 	if (size == sizeof(struct ddr_details_v5) +
 		    4 * sizeof(struct ddr_region_v5) +
+		    sizeof(struct shub_freq_plan_entry))
+		return INFO_V5;
+
+	if (size == sizeof(struct ddr_details_v5) +
+		    4 * sizeof(struct ddr_region_v5) +
 		    sizeof(struct ddr_xbl2quantum_smem_data) +
 		    sizeof(struct shub_freq_plan_entry))
 		return INFO_V5;
