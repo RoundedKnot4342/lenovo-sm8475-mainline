@@ -52,7 +52,7 @@ jobs:
           DEFCONFIG="${{ github.event.inputs.defconfig || 'defconfig' }}"
           # 如果仓库里有针对联想/sm8475的 config fragment，可在此追加，例如：
           # make O=out $DEFCONFIG sm8475.config
-          make O=out $DEFCONFIG 1.config
+          make O=out $DEFCONFIG y700.config
 
       - name: 编译内核镜像、模块与设备树 (DTBs)
         run: |
